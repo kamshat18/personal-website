@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="home.title">Kamshat Baktygerey — Information Systems student at KBTU</title>
+  <meta name="description" content="Personal website of Kamshat Baktygerey, 3rd-year Information Systems student at KBTU: education, projects, art, music and plans." data-i18n-content="home.desc">
+  <meta name="theme-color" content="#bfe3fb">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/i18n.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">K</span><span data-i18n="brand">Kamshat Baktygerey</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="nav.menu">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-aria-label="nav.label">
+        <ul>
+        <li><a href="index.html" data-i18n="nav.home" aria-current="page">Home</a></li>
+        <li><a href="education.html" data-i18n="nav.education">Education</a></li>
+        <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="hobbies.html" data-i18n="nav.hobbies">Hobbies &amp; clubs</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-aria-label="lang.label">
+        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">KK</button>
+        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="false">RU</button>
+        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero wrap">
+      <div class="hero-text">
+        <h1 data-i18n="home.hello">Hi, I&#x27;m Kamshat 👋</h1>
+        <p class="lead" data-i18n="home.lead">I am a 3rd-year Information Systems student at KBTU in Almaty. I like to test how systems really work, turn data into clear decisions — and draw, play music and run in my free time.</p>
+        <p class="actions">
+          <a class="btn btn-primary" href="projects.html" data-i18n="home.cta1">See my projects</a>
+          <a class="btn btn-ghost" href="contact.html" data-i18n="home.cta2">Say hello</a>
+        </p>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/img/art-fox-mask.jpg" width="793" height="800" loading="eager" decoding="async" alt="Drawing by Kamshat: a girl holding a fox mask" data-i18n-alt="home.portrait">
+      </figure>
+    </section>
+    <section class="wrap" aria-labelledby="quick-h">
+      <h2 id="quick-h" data-i18n="home.quick">In short</h2>
+      <ul class="quick-grid">
+        <li class="card"><span class="emoji" aria-hidden="true">🎓</span><h3 data-i18n="home.q1t">Study</h3><p data-i18n="home.q1">Information Systems, KBTU, 3rd year</p></li>
+        <li class="card"><span class="emoji" aria-hidden="true">🔍</span><h3 data-i18n="home.q2t">Focus</h3><p data-i18n="home.q2">Testing, data analysis, machine learning</p></li>
+        <li class="card"><span class="emoji" aria-hidden="true">🎨</span><h3 data-i18n="home.q3t">Creativity</h3><p data-i18n="home.q3">Drawing, piano, guitar, dombra</p></li>
+        <li class="card"><span class="emoji" aria-hidden="true">🏃‍♀️</span><h3 data-i18n="home.q4t">Clubs</h3><p data-i18n="home.q4">Faces · Mountain Kings · Running club</p></li>
+      </ul>
+    </section>
+    <section class="wrap plans card card-yellow" aria-labelledby="plans-h">
+      <h2 id="plans-h" data-i18n="home.plans.h">Future plans</h2>
+      <p data-i18n="home.plans.p1">I want to work in machine learning and build tools that genuinely help people — systems that are tested, honest about their limits and easy to use.</p>
+      <p data-i18n="home.plans.p2">Next steps: deepen statistics and Python for data science, learn machine-learning models in practice, and keep growing as a tester and analyst. And, most importantly, to stay a kind person.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p data-i18n="footer.text">© 2026 Kamshat Baktygerey · Made with care, pastel colours and a little help from AI.</p>
+      <p><a href="contact.html#privacy" data-i18n="footer.privacy">Privacy statement</a></p>
+    </div>
+  </footer>
+</body>
+</html>
