@@ -3,13 +3,13 @@
   "T01",
   "All 3 language files have the same non-empty keys",
   "PASS",
-  "117 keys"
+  "119 keys"
  ],
  [
   "T02",
   "Every text key used in HTML exists in all languages",
   "PASS",
-  "113 keys used"
+  "115 keys used"
  ],
  [
   "T03",
@@ -45,7 +45,7 @@
   "T08",
   "Empty form shows Kazakh validation messages",
   "PASS",
-  "Атыңызды енгізіңіз (2–60 таңба)."
+  "Атыңызды енгізіңіз (2-ден 60 таңбаға дейін)."
  ],
  [
   "T09",

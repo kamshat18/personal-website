@@ -14,10 +14,10 @@
 | Future plans (ML, helping people) | Home | Kamshat | Public |
 | Email kbaktygerey18@gmail.com, GitHub kamshat18 | Contact | Kamshat | Public (chosen by Kamshat) |
 | 4 drawings (art-*.jpg) | Home, Hobbies | Drawn by Kamshat, signed "К.Б" / "Камшат" | Public; Instagram icon cropped from one photo |
+| Portrait photo (kamshat-portrait.jpg) | Home | Photo of Kamshat provided by her; only she is in the photo | Public (chosen by Kamshat) |
 | Guitar photo (guitar.jpg) | Hobbies | Photo of Kamshat; face not shown | Public |
 | Piano photo (piano.jpg) | Hobbies | Provided by Kamshat | Public — Kamshat to confirm she took it |
 | Cooking photo (cooking.jpg) | Hobbies | Provided by Kamshat | Public — Kamshat to confirm she took it |
-| Emoji icons | all | Unicode emoji rendered by the visitor's system font | No files reused |
 | Favicon | all | Made for this project (SVG) | Public |
 | Fonts | all | System fonts only, nothing downloaded | — |
 | Phone number, home address, IIN, grades, transcript, certificates | — | — | **Omitted** |
@@ -30,7 +30,7 @@ No other person appears in the photos, so no third-party permission is needed. T
 | Risk | What could go wrong | Mitigation |
 |---|---|---|
 | Oversharing | Phone, address or grades published; GPS location inside photo files | Omitted by rule; EXIF metadata removed when images were resized (checked with Pillow: empty EXIF) |
-| Copyright | Using photos or drawings that belong to someone else | Only Kamshat's own drawings and photos; no stock images; emoji instead of icon packs; code is original, MIT-licensed |
+| Copyright | Using photos or drawings that belong to someone else | Only Kamshat's own drawings and photos; no stock images; no icon packs; code is original, MIT-licensed |
 | False claims | AI adds achievements, roles or club activities that are not true | Every claim compared with Kamshat's own information; AI wording "helped organise school events" and "stage projects" removed because they were not confirmed |
 | Bias in generated text | AI writes generic, overly promotional or stereotyped text, or awkward Kazakh | Text kept factual and short; Kazakh and Russian reviewed by Kamshat herself |
 | Account security | Hosting, GitHub or email account taken over; passwords in the repository | No secrets in the repo; 2FA on GitHub and email; InfinityFree password not shared; 04_Demo.txt contains no passwords |

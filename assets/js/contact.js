@@ -31,14 +31,14 @@
       var m = msg.value.trim();
       var valid = true;
       if (n.length < 2 || n.length > 60) {
-        setError(name, nameErr, t('con.err.name', 'Please enter your name (2–60 characters).')); valid = false;
+        setError(name, nameErr, t('con.err.name', 'Please enter your name (from 2 to 60 characters).')); valid = false;
       } else setError(name, nameErr, '');
       if (m.length < 10 || m.length > 1000) {
-        setError(msg, msgErr, t('con.err.msg', 'Please write a message (10–1000 characters).')); valid = false;
+        setError(msg, msgErr, t('con.err.msg', 'Please write a message (from 10 to 1000 characters).')); valid = false;
       } else setError(msg, msgErr, '');
       if (!valid) { (nameErr.textContent ? name : msg).focus(); return; }
 
-      var subject = t('con.subject', 'Message from your website') + ' — ' + n;
+      var subject = t('con.subject', 'Message from your website') + ': ' + n;
       var href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(m);
       ok.textContent = t('con.ok', 'Your email app should open now.');
       window.location.href = href;

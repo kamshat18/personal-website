@@ -57,6 +57,8 @@ Manual tests M01–M07 are done on the deployed HTTPS site.
 | D-02 | A strict Content-Security-Policy header could block the InfinityFree browser-check page (inline script). | Review of hosting limits | Header removed; other security headers kept |
 | D-03 | One drawing photo contained a social-media mute icon in the corner. | Visual check | Image cropped |
 | D-04 | Photos straight from the phone can contain EXIF data (camera, location). | Privacy review | Images re-saved without EXIF; verified empty |
+| D-06 | Contact page cards were shifted to the left edge of the window: the class `grid-2` set `margin: 0` and overrode the centring of `.wrap`. | Kamshat, visual check in her browser | Grid moved into an inner `div`; cards aligned to the top |
+| D-07 | Owner feedback: Kazakh spelling of the name should be "Камшат", the home photo should be her portrait, emoji and long dashes should be removed, texts should be more personal. | Kamshat (user review) | Content rewritten in all 3 languages, portrait added, emoji and dashes removed, gallery photos no longer tilted |
 | D-05 | Generated text claimed "helped organise school events" and "stage projects" in the Faces club — not confirmed by Kamshat. | Fact check against my own information | Replaced by neutral, confirmed wording |
 
 ## 5. Security and dependability review

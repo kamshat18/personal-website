@@ -36,4 +36,4 @@ A static multi-page website (HTML5, CSS3, vanilla JavaScript) hosted on Infinity
 | D4 | No authentication | Login area for private photos | + no fake security and no passwords to protect; − private photos are simply not published |
 
 ## Reuse and licences
-No third-party code, libraries, fonts or icon packs are included. Emoji are rendered by the visitor's system font. Mermaid and Playwright are used only as development tools (not shipped). Own code is under the MIT licence (`LICENSE`); drawings, photos and personal text are © Kamshat Baktygerey, all rights reserved.
+No third-party code, libraries, fonts or icon packs are included. Mermaid and Playwright are used only as development tools (not shipped). Own code is under the MIT licence (`LICENSE`); drawings, photos and personal text are © Kamshat Baktygerey, all rights reserved.

@@ -78,22 +78,23 @@ home = f'''    <section class="hero wrap">
       <div class="hero-text">
         {tx("h1", "home.hello")}
         {tx("p", "home.lead", "lead")}
+        {tx("p", "home.lead2")}
         <p class="actions">
           <a class="btn btn-primary" href="projects.html" data-i18n="home.cta1">{e("home.cta1")}</a>
           <a class="btn btn-ghost" href="contact.html" data-i18n="home.cta2">{e("home.cta2")}</a>
         </p>
       </div>
       <figure class="hero-art">
-        {img("art-fox-mask.jpg", "home.portrait", 793, 800, loading="eager")}
+        {img("kamshat-portrait.jpg", "home.portrait", 600, 600, loading="eager")}
       </figure>
     </section>
     <section class="wrap" aria-labelledby="quick-h">
       <h2 id="quick-h" data-i18n="home.quick">{e("home.quick")}</h2>
       <ul class="quick-grid">
-        <li class="card"><span class="emoji" aria-hidden="true">🎓</span>{tx("h3", "home.q1t")}{tx("p", "home.q1")}</li>
-        <li class="card"><span class="emoji" aria-hidden="true">🔍</span>{tx("h3", "home.q2t")}{tx("p", "home.q2")}</li>
-        <li class="card"><span class="emoji" aria-hidden="true">🎨</span>{tx("h3", "home.q3t")}{tx("p", "home.q3")}</li>
-        <li class="card"><span class="emoji" aria-hidden="true">🏃‍♀️</span>{tx("h3", "home.q4t")}{tx("p", "home.q4")}</li>
+        <li class="card">{tx("h3", "home.q1t")}{tx("p", "home.q1")}</li>
+        <li class="card">{tx("h3", "home.q2t")}{tx("p", "home.q2")}</li>
+        <li class="card">{tx("h3", "home.q3t")}{tx("p", "home.q3")}</li>
+        <li class="card">{tx("h3", "home.q4t")}{tx("p", "home.q4")}</li>
       </ul>
     </section>
     <section class="wrap plans card card-yellow" aria-labelledby="plans-h">
@@ -196,10 +197,11 @@ hobbies = f'''    <section class="wrap page-head">
     </section>
     <section class="wrap" aria-labelledby="club-h">
       <h2 id="club-h" data-i18n="hob.club.h">{e("hob.club.h")}</h2>
+      {tx("p", "hob.club.intro")}
       <ul class="grid-3">
-        <li class="card"><span class="emoji" aria-hidden="true">🎭</span>{tx("h3", "hob.club1.h")}{tx("p", "hob.club1.p")}</li>
-        <li class="card"><span class="emoji" aria-hidden="true">🏔️</span>{tx("h3", "hob.club2.h")}{tx("p", "hob.club2.p")}</li>
-        <li class="card"><span class="emoji" aria-hidden="true">👟</span>{tx("h3", "hob.club3.h")}{tx("p", "hob.club3.p")}</li>
+        <li class="card">{tx("h3", "hob.club1.h")}{tx("p", "hob.club1.p")}</li>
+        <li class="card">{tx("h3", "hob.club2.h")}{tx("p", "hob.club2.p")}</li>
+        <li class="card">{tx("h3", "hob.club3.h")}{tx("p", "hob.club3.p")}</li>
       </ul>
     </section>'''
 
@@ -207,7 +209,7 @@ contact = f'''    <section class="wrap page-head">
       {tx("h1", "con.h1")}
       {tx("p", "con.intro", "lead")}
     </section>
-    <section class="wrap grid-2 contact">
+    <section class="wrap contact"><div class="grid-2">
       <div class="card">
         <h2 data-i18n="con.email">{e("con.email")}</h2>
         <p><a class="big-link" href="mailto:kbaktygerey18@gmail.com">kbaktygerey18@gmail.com</a></p>
@@ -226,7 +228,7 @@ contact = f'''    <section class="wrap page-head">
         <button class="btn btn-primary" type="submit" data-i18n="con.send">{e("con.send")}</button>
         <p class="ok" id="cf-ok" role="status" aria-live="polite"></p>
       </form>
-    </section>
+    </div></section>
     <section class="wrap card card-yellow" id="privacy" aria-labelledby="priv-h">
       <h2 id="priv-h" data-i18n="priv.h">{e("priv.h")}</h2>
       {tx("p", "priv.p1")}
