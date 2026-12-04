@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser (page.html)
+    participant JS as i18n.js
+    participant LS as localStorage
+    participant S as InfinityFree server
+    V->>B: Opens /education.html?lang=ru
+    B->>S: GET education.html, style.css, i18n.js
+    S-->>B: HTML with English fallback text (UTF-8)
+    B->>JS: DOMContentLoaded
+    JS->>JS: pickLanguage(): URL ?lang → saved → browser → kk
+    JS->>LS: read "site-lang"
+    JS->>S: GET lang/ru.json
+    alt file loaded
+        S-->>JS: {key: "Russian text"}
+        JS->>B: replace [data-i18n] text, alt, title, meta, <html lang="ru">
+        JS->>B: add ?lang=ru to internal links
+        JS->>LS: save "ru"
+    else network error
+        JS->>B: keep English fallback, lang="en"
+    end
+    V->>B: Clicks "KK"
+    B->>JS: setLanguage("kk")
+    JS->>S: GET lang/kk.json
+    S-->>JS: Kazakh dictionary
+    JS->>B: re-render texts, aria-pressed="true" on KK, update URL

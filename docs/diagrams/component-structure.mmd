@@ -1,0 +1,50 @@
+classDiagram
+    direction LR
+    class HTMLPage {
+        <<index / education / projects / hobbies / contact / 404>>
+        +header: brand, nav, language switch
+        +main: sections with data-i18n keys
+        +footer: privacy link
+        +English fallback text
+    }
+    class I18n {
+        <<assets/js/i18n.js>>
+        +SUPPORTED = kk, ru, en
+        +pickLanguage() string
+        +load(lang) Promise~dict~
+        +apply(dict, lang)
+        +setLanguage(lang, push)
+    }
+    class ContactForm {
+        <<assets/js/contact.js>>
+        +validate(name, message)
+        +buildMailto() string
+        +onLanguageChange()
+    }
+    class Dictionary {
+        <<lang/kk.json, ru.json, en.json>>
+        +key: translated text
+    }
+    class Stylesheet {
+        <<assets/css/style.css>>
+        +pastel theme variables
+        +responsive breakpoints 900 / 760 / 420 px
+        +prefers-reduced-motion
+    }
+    class Images {
+        <<assets/img/*.jpg>>
+        own drawings and photos, EXIF removed
+    }
+    class Htaccess {
+        <<.htaccess>>
+        +UTF-8 charset
+        +HTTPS redirect
+        +404 page, no directory listing
+    }
+    HTMLPage --> I18n : loads
+    HTMLPage --> ContactForm : contact.html only
+    HTMLPage --> Stylesheet : uses
+    HTMLPage --> Images : shows
+    I18n --> Dictionary : fetch JSON
+    ContactForm --> I18n : uses siteDict for messages
+    Htaccess ..> HTMLPage : server rules

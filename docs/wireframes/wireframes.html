@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{font-family:Arial;margin:20px;background:#fff;color:#333}
+.row{display:flex;gap:40px;align-items:flex-start}
+.frame{border:2px solid #333;background:#fafafa;padding:10px;position:relative}
+.d{width:760px}.m{width:240px}
+.b{border:1.5px dashed #777;background:#eee;margin:6px 0;padding:6px;font-size:12px;text-align:center}
+.flex{display:flex;gap:6px}.flex>.b{flex:1}
+h3{margin:0 0 8px;font-size:15px}
+.circle{border-radius:50%;height:120px;width:120px;margin:auto;display:flex;align-items:center;justify-content:center}
+</style></head><body>
+<div class="row">
+<div><h3>Desktop (≥ 760 px) — Home</h3><div class="frame d">
+ <div class="flex"><div class="b" style="flex:2">Logo + name</div><div class="b" style="flex:4">Nav: Home · Education · Projects · Hobbies · Contact</div><div class="b" style="flex:1.4">KK | RU | EN</div></div>
+ <div class="flex"><div style="flex:1.4"><div class="b" style="height:40px">H1 greeting</div><div class="b" style="height:70px">Lead paragraph</div><div class="flex"><div class="b">Button: Projects</div><div class="b">Button: Contact</div></div></div><div style="flex:1"><div class="b circle">Drawing</div></div></div>
+ <div class="flex"><div class="b" style="height:60px">Card: Study</div><div class="b">Card: Focus</div><div class="b">Card: Creativity</div><div class="b">Card: Clubs</div></div>
+ <div class="b" style="height:60px">Future plans (yellow block)</div>
+ <div class="b">Footer: © · Privacy statement link</div>
+</div>
+<h3 style="margin-top:18px">Desktop — Hobbies</h3><div class="frame d">
+ <div class="b">Header (same on every page)</div><div class="b">H1</div>
+ <div class="flex"><div class="b" style="height:70px">Drawing 1</div><div class="b">Drawing 2</div><div class="b">Drawing 3</div><div class="b">Drawing 4</div></div>
+ <div class="flex"><div class="b" style="height:70px">Music text</div><div class="b">Guitar photo</div><div class="b">Piano photo</div></div>
+ <div class="b">Achievements list</div><div class="flex"><div class="b">Club 1</div><div class="b">Club 2</div><div class="b">Club 3</div></div>
+</div></div>
+<div><h3>Mobile (375 px) — Home</h3><div class="frame m">
+ <div class="flex"><div class="b">K</div><div class="b">Menu ☰</div><div class="b" style="flex:2">KK|RU|EN</div></div>
+ <div class="b" style="font-size:11px">Menu opens as a vertical list</div>
+ <div class="b circle" style="width:90px;height:90px">Drawing</div>
+ <div class="b">H1 greeting</div><div class="b" style="height:60px">Lead</div>
+ <div class="b">Button: Projects</div><div class="b">Button: Contact</div>
+ <div class="b">Card: Study</div><div class="b">Card: Focus</div><div class="b">Card: Creativity</div><div class="b">Card: Clubs</div>
+ <div class="b" style="height:50px">Future plans</div><div class="b">Footer</div>
+</div>
+<h3 style="margin-top:18px">Mobile — Contact</h3><div class="frame m">
+ <div class="b">Header</div><div class="b">H1 + intro</div><div class="b">Email · GitHub</div>
+ <div class="b" style="height:90px">Form: name, message, error text, button</div><div class="b">Privacy statement</div>
+</div></div></div></body></html>
