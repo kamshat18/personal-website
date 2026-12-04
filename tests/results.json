@@ -1,0 +1,92 @@
+[
+ [
+  "T01",
+  "All 3 language files have the same non-empty keys",
+  "PASS",
+  "117 keys"
+ ],
+ [
+  "T02",
+  "Every text key used in HTML exists in all languages",
+  "PASS",
+  "113 keys used"
+ ],
+ [
+  "T03",
+  "All 5 main pages load (HTTP 200), 1 h1 and a title each",
+  "PASS",
+  ""
+ ],
+ [
+  "T04",
+  "Language switch works on every page (text, lang, title, description)",
+  "PASS",
+  ""
+ ],
+ [
+  "T05",
+  "Language is kept after following a menu link",
+  "PASS",
+  "education.html?lang=kk"
+ ],
+ [
+  "T06",
+  "All internal links, images, CSS and JS return HTTP 200",
+  "PASS",
+  ""
+ ],
+ [
+  "T07",
+  "Every image has translated alt text and loads",
+  "PASS",
+  ""
+ ],
+ [
+  "T08",
+  "Empty form shows Kazakh validation messages",
+  "PASS",
+  "Атыңызды енгізіңіз (2–60 таңба)."
+ ],
+ [
+  "T09",
+  "Valid form passes validation and prepares the email",
+  "PASS",
+  "Қазір пошта қолданбасы ашылады. Ашылмаса"
+ ],
+ [
+  "T10",
+  "Mobile 375px: no horizontal overflow; menu button opens navigation",
+  "PASS",
+  ""
+ ],
+ [
+  "T11",
+  "Keyboard: first Tab reaches the skip link, Enter jumps to main",
+  "PASS",
+  "skip-link"
+ ],
+ [
+  "T12",
+  "If translations cannot load, English fallback text is shown",
+  "PASS",
+  ""
+ ],
+ [
+  "T13",
+  "Unknown URL returns an error status (404 page on hosting via .htaccess)",
+  "PASS",
+  ""
+ ],
+ [
+  "T14",
+  "No JavaScript errors in the console during all tests",
+  "PASS",
+  "Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
+ [
+  "T15",
+  "Kazakh letters (Қ, ә, ұ, і, ғ) display correctly, no \"?\" or mojibake",
+  "PASS",
+  ""
+ ]
+]
