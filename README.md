@@ -2,7 +2,7 @@
 
 A three-language (Kazakh, Russian, English) personal website built for **Software Engineering — TSIS #01** at KBTU through a documented vibe-coding workflow.
 
-- **Live site:** https://YOUR-SUBDOMAIN (InfinityFree, HTTPS) — *fill in after deployment*
+- **Live site:** https://kamshat18.freedev.app (InfinityFree, HTTPS)
 - **Pages:** Home · Education · Projects · Hobbies & clubs · Contact · 404
 - **Stack:** HTML5, CSS3, vanilla JavaScript, JSON dictionaries. No frameworks, no backend, no cookies.
 
@@ -33,7 +33,7 @@ python -m http.server 8000      # open http://localhost:8000
 pip install playwright && playwright install chromium
 python tests/run_tests.py
 # test the deployed site
-python tests/run_tests.py https://YOUR-SUBDOMAIN
+python tests/run_tests.py https://kamshat18.freedev.app
 ```
 
 ## Deployment (InfinityFree)
