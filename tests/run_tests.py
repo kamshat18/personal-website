@@ -147,6 +147,69 @@ def main():
             r = page.goto(f'{base}/does-not-exist.html')
             check('T13', 'Unknown URL returns an error status (404 page on hosting via .htaccess)', r.status == 404)
 
+
+            # T16 night mode toggle persists across pages
+            page.goto(f'{base}/index.html?lang=en')
+            page.wait_for_function("document.documentElement.lang==='en'")
+            page.click('.theme-toggle')
+            night = page.evaluate("document.documentElement.dataset.theme") == 'night'
+            page.click('.site-nav a[href^="projects.html"]')
+            page.wait_for_function("document.documentElement.lang==='en'")
+            kept = page.evaluate("document.documentElement.dataset.theme") == 'night'
+            pressed = page.locator('.theme-toggle').get_attribute('aria-pressed') == 'true'
+            page.click('.theme-toggle')
+            check('T16', 'Night mode turns on, is kept on the next page and can be turned off', night and kept and pressed and page.evaluate("document.documentElement.dataset.theme") is None)
+
+            # T17 flip cards toggle
+            page.goto(f'{base}/index.html?lang=ru')
+            page.wait_for_function("document.documentElement.lang==='ru'")
+            c = page.locator('.flip').first
+            c.click(); a1 = c.get_attribute('aria-pressed'); c.click(); a2 = c.get_attribute('aria-pressed')
+            back = page.locator('.flip-back').first.inner_text()
+            check('T17', 'Flip cards turn over and back; back text is translated', a1 == 'true' and a2 == 'false' and back == dicts['ru']['fact1.b'])
+
+            # T18 typing roles show translated roles
+            page.goto(f'{base}/index.html?lang=kk')
+            page.wait_for_function("document.documentElement.lang==='kk'")
+            page.wait_for_timeout(1500)
+            typed = page.locator('#role-text').inner_text()
+            check('T18', 'Typing animation writes a Kazakh role', len(typed) > 2 and dicts['kk']['home.role1'].startswith(typed), typed)
+
+            # T19 lightbox opens, moves, closes with Escape and returns focus
+            page.goto(f'{base}/hobbies.html?lang=en')
+            page.wait_for_function("document.documentElement.lang==='en'")
+            page.locator('.zoom').nth(1).click()
+            opened = page.evaluate("document.getElementById('lightbox').open")
+            cap1 = page.locator('#lb-cap').inner_text()
+            page.keyboard.press('ArrowRight')
+            cap2 = page.locator('#lb-cap').inner_text()
+            page.keyboard.press('Escape')
+            closed = not page.evaluate("document.getElementById('lightbox').open")
+            focus_back = page.evaluate("document.activeElement.classList.contains('zoom')")
+            check('T19', 'Drawing lightbox: opens, arrow key shows next drawing, Escape closes, focus returns',
+                  opened and cap1 == dicts['en']['hob.a2'] and cap2 == dicts['en']['hob.a3'] and closed and focus_back)
+
+            # T20 sketch pad draws and clears
+            page.locator('#sketch-canvas').scroll_into_view_if_needed()
+            box = page.locator('#sketch-canvas').bounding_box()
+            page.locator('.swatch').nth(1).click()
+            page.mouse.move(box['x'] + 50, box['y'] + 50); page.mouse.down()
+            page.mouse.move(box['x'] + 250, box['y'] + 120, steps=8); page.mouse.up()
+            painted = page.evaluate("""() => { const c=document.getElementById('sketch-canvas'); const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+                let n=0; for (let i=0;i<d.length;i+=4) if (d[i]!==255||d[i+1]!==255||d[i+2]!==255) n++; return n; }""")
+            page.click('#sketch-clear')
+            cleared = page.evaluate("""() => { const c=document.getElementById('sketch-canvas'); const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+                for (let i=0;i<d.length;i+=4) if (d[i]!==255) return false; return true; }""")
+            check('T20', 'Sketch pad: drawing changes pixels, Clear makes the sheet white again', painted > 100 and cleared, f'{painted} px')
+
+            # T21 piano keys respond to click and keyboard letters
+            page.locator('.key[data-note="E"]').click()
+            down1 = page.evaluate("document.querySelector('.key[data-note=\"E\"]').classList.contains('down')")
+            page.locator('body').click(position={'x': 5, 'y': 5})
+            page.keyboard.press('g')
+            down2 = page.evaluate("document.querySelector('.key[data-note=\"G\"]').classList.contains('down')")
+            check('T21', 'Piano: clicking a key and pressing its letter both play and highlight it', down1 and down2)
+
             # T14 console errors
             check('T14', 'No JavaScript errors in the console during all tests', not [e for e in errors if 'favicon' not in e and '404' not in e], '; '.join(errors[:3]))
 

@@ -12,11 +12,12 @@ index.html, education.html, projects.html, hobbies.html, contact.html, 404.html 
 assets/css/style.css        pastel responsive theme
 assets/js/i18n.js           language selection and rendering
 assets/js/contact.js        contact-form validation + mailto
+assets/js/fun.js            night mode, typing roles, flip cards, lightbox, sketch pad, piano
 assets/img/                 own drawings and photos (EXIF removed), favicon
 lang/kk.json ru.json en.json  all site text (generated)
 tools/content.py            single source of all text in 3 languages
 tools/build.py              writes lang/*.json and the HTML pages
-tests/run_tests.py          15 automated browser tests (Playwright)
+tests/run_tests.py          21 automated browser tests (Playwright)
 docs/                       requirements, content inventory, design, UML, wireframes, testing
 .htaccess                   UTF-8, HTTPS redirect, 404, security headers
 ```

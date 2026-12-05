@@ -18,8 +18,9 @@ Manual tests M01–M07 are done on the deployed HTTPS site.
 | — | FR-01…FR-07 | T01 dictionaries complete; T02 every key used exists | PASS | — |
 | — | NFR-08 | T12 English fallback if JSON fails; T14 no console errors | PASS | — |
 | — | FR-10 | T13 unknown URL → 404 | PASS | M01 [fill in] |
+| — | FR-11 | T16 night mode kept between pages; T17 flip cards; T18 typing roles in Kazakh; T19 lightbox keyboard + focus return; T20 sketch pad draw/clear; T21 piano click + keyboard | PASS | M02 [fill in] |
 
-## 2. Executed automated tests (15/15 passed locally)
+## 2. Executed automated tests (21/21 passed locally)
 | ID | Area | Test |
 |---|---|---|
 | T01 | Three languages | All language files have the same non-empty keys (117) |
@@ -37,6 +38,12 @@ Manual tests M01–M07 are done on the deployed HTTPS site.
 | T13 | Error handling | Unknown URL returns 404 |
 | T14 | Quality | No JavaScript errors in the console |
 | T15 | Encoding | Kazakh letters Қ ә ұ і ғ display, no replacement characters |
+| T16 | Interactive | Night mode turns on, is kept on the next page, turns off |
+| T17 | Interactive | Flip cards turn over and back; back text translated |
+| T18 | Interactive | Typing animation writes a Kazakh role |
+| T19 | Interactive / a11y | Lightbox opens, arrow key moves, Escape closes, focus returns to the drawing |
+| T20 | Interactive | Sketch pad changes pixels; Clear restores a white sheet |
+| T21 | Interactive / a11y | Piano key reacts to click and to its keyboard letter |
 
 ## 3. Manual tests on the deployed site (to do by Kamshat)
 | ID | Test | Expected | Result |
@@ -59,6 +66,7 @@ Manual tests M01–M07 are done on the deployed HTTPS site.
 | D-04 | Photos straight from the phone can contain EXIF data (camera, location). | Privacy review | Images re-saved without EXIF; verified empty |
 | D-06 | Contact page cards were shifted to the left edge of the window: the class `grid-2` set `margin: 0` and overrode the centring of `.wrap`. | Kamshat, visual check in her browser | Grid moved into an inner `div`; cards aligned to the top |
 | D-07 | Owner feedback: Kazakh spelling of the name should be "Камшат", the home photo should be her portrait, emoji and long dashes should be removed, texts should be more personal. | Kamshat (user review) | Content rewritten in all 3 languages, portrait added, emoji and dashes removed, gallery photos no longer tilted |
+| D-08 | A decorative floating dot overlapped the end of the heading on the home page in night mode. | Visual check of screenshots | Dots moved to the side of the portrait |
 | D-05 | Generated text claimed "helped organise school events" and "stage projects" in the Faces club — not confirmed by Kamshat. | Fact check against my own information | Replaced by neutral, confirmed wording |
 
 ## 5. Security and dependability review

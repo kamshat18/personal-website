@@ -3,13 +3,13 @@
   "T01",
   "All 3 language files have the same non-empty keys",
   "PASS",
-  "119 keys"
+  "163 keys"
  ],
  [
   "T02",
   "Every text key used in HTML exists in all languages",
   "PASS",
-  "115 keys used"
+  "151 keys used"
  ],
  [
   "T03",
@@ -74,6 +74,42 @@
  [
   "T13",
   "Unknown URL returns an error status (404 page on hosting via .htaccess)",
+  "PASS",
+  ""
+ ],
+ [
+  "T16",
+  "Night mode turns on, is kept on the next page and can be turned off",
+  "PASS",
+  ""
+ ],
+ [
+  "T17",
+  "Flip cards turn over and back; back text is translated",
+  "PASS",
+  ""
+ ],
+ [
+  "T18",
+  "Typing animation writes a Kazakh role",
+  "PASS",
+  "қызығушылығы мол т"
+ ],
+ [
+  "T19",
+  "Drawing lightbox: opens, arrow key shows next drawing, Escape closes, focus returns",
+  "PASS",
+  ""
+ ],
+ [
+  "T20",
+  "Sketch pad: drawing changes pixels, Clear makes the sheet white again",
+  "PASS",
+  "1300 px"
+ ],
+ [
+  "T21",
+  "Piano: clicking a key and pressing its letter both play and highlight it",
   "PASS",
   ""
  ],

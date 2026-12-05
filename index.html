@@ -8,7 +8,9 @@
   <meta name="theme-color" content="#bfe3fb">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>try{if(localStorage.getItem('site-theme')==='night')document.documentElement.dataset.theme='night'}catch(e){}</script>
   <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/fun.js" defer></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -30,12 +32,17 @@
         <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="false">RU</button>
         <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN</button>
       </div>
+      <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Switch to night mode" data-i18n-aria-label="theme.night">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      </button>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="hero wrap">
       <div class="hero-text">
         <h1 data-i18n="home.hello">Hi, I&#x27;m Kamshat</h1>
+        <p class="roles"><span class="sr-only" data-i18n="home.rolesr">I am a curious tester, an artist, a dombra and piano player, a future ML engineer and a runner.</span><span aria-hidden="true"><span data-i18n="home.iam">I am</span> <span class="role-text" id="role-text">a curious tester</span><span class="caret"></span></span></p>
         <p class="lead" data-i18n="home.lead">I am a 3rd-year Information Systems student at KBTU in Almaty. I grew up in Aktau by the Caspian Sea and came to Almaty to study technology. What I enjoy most is understanding how a system really works: checking it step by step, finding where it breaks and helping to make it better.</p>
         <p data-i18n="home.lead2">Outside of study I draw, play the piano, guitar and dombra, cook and run with friends. These hobbies keep me calm and curious, and I think they make me a more attentive engineer.</p>
         <p class="actions">
@@ -54,6 +61,36 @@
         <li class="card"><h3 data-i18n="home.q2t">What interests me</h3><p data-i18n="home.q2">Testing, data analysis and machine learning. I want technology to be reliable and honest.</p></li>
         <li class="card"><h3 data-i18n="home.q3t">Creativity</h3><p data-i18n="home.q3">Drawing with ink, pencil and pastels; piano, guitar and dombra.</p></li>
         <li class="card"><h3 data-i18n="home.q4t">Clubs</h3><p data-i18n="home.q4">Faces, Mountain Kings and the Running club at KBTU.</p></li>
+      </ul>
+    </section>
+    <section class="wrap" aria-labelledby="fact-h">
+      <h2 id="fact-h" data-i18n="fact.h">Flip the cards</h2>
+      <p class="muted" data-i18n="fact.hint">Click or tap a card to see what is behind the number.</p>
+      <ul class="flip-grid">
+        <li><button type="button" class="flip" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="flip-front"><span class="flip-num" data-i18n="fact1.n">3</span><span data-i18n="fact1.f">instruments I play</span></span>
+            <span class="flip-back" data-i18n="fact1.b">Piano, guitar and dombra. The dombra is my favourite: it sounds like home.</span>
+          </span>
+        </button></li>
+        <li><button type="button" class="flip" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="flip-front"><span class="flip-num" data-i18n="fact2.n">2</span><span data-i18n="fact2.f">cities in my story</span></span>
+            <span class="flip-back" data-i18n="fact2.b">Aktau by the Caspian Sea, where I grew up, and Almaty with its mountains, where I study now.</span>
+          </span>
+        </button></li>
+        <li><button type="button" class="flip" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="flip-front"><span class="flip-num" data-i18n="fact3.n">10</span><span data-i18n="fact3.f">integration tests I ran</span></span>
+            <span class="flip-back" data-i18n="fact3.b">In the Jedel.Group ERP project: 6 passed, 3 found real bugs, 1 needed a retest.</span>
+          </span>
+        </button></li>
+        <li><button type="button" class="flip" aria-pressed="false">
+          <span class="flip-inner">
+            <span class="flip-front"><span class="flip-num" data-i18n="fact4.n">3</span><span data-i18n="fact4.f">student clubs</span></span>
+            <span class="flip-back" data-i18n="fact4.b">Faces, Mountain Kings and the Running club. They keep my week balanced.</span>
+          </span>
+        </button></li>
       </ul>
     </section>
     <section class="wrap plans card card-yellow" aria-labelledby="plans-h">

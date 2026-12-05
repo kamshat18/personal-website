@@ -23,6 +23,7 @@
 | FR-08 | The language can be switched on every page; the choice is kept when navigating to other pages and after reload. | Must |
 | FR-09 | Contact form validates name and message and shows errors in the current language; on success it opens the visitor's email app (mailto), nothing is stored on the server. | Should |
 | FR-10 | Unknown URLs show a friendly 404 page with a link home. | Could |
+| FR-11 | Playful interactive features that show my personality: day/night theme, typing roles, flip cards with facts, full-size drawing viewer, a sketch pad and a mini piano. All texts translated, keyboard-accessible, respecting reduced motion. | Could |
 
 ## 3. Non-functional requirements
 | ID | Category | Requirement | How it is checked |
@@ -60,7 +61,7 @@
 | B7 | AI agentic review and corrections | Must | 2 | In progress |
 | B8 | Deploy to InfinityFree with HTTPS, test public URL | Must | 2 | To do |
 | B9 | Manual user test with another person | Must | 2 | To do |
-| B10 | Animations / extra languages | Could | later | Partly (fade-in, float) |
+| B10 | Interactive features (FR-11): night mode, typing roles, flip cards, lightbox, sketch pad, piano, scroll reveal | Could | 2 | Done |
 
 **Iteration 1 (04.12.2026)** — requirements, content inventory, design and the first AI-generated version.
 **Iteration 2 (05–06.12.2026)** — tests, review, corrections, deployment and launch evidence.

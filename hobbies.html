@@ -8,7 +8,9 @@
   <meta name="theme-color" content="#bfe3fb">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>try{if(localStorage.getItem('site-theme')==='night')document.documentElement.dataset.theme='night'}catch(e){}</script>
   <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/fun.js" defer></script>
 </head>
 <body data-page="hobbies">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -30,6 +32,10 @@
         <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="false">RU</button>
         <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN</button>
       </div>
+      <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Switch to night mode" data-i18n-aria-label="theme.night">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      </button>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -40,11 +46,27 @@
       <h2 id="art-h" data-i18n="hob.art.h">Drawing</h2>
       <p data-i18n="hob.art.p">Drawing is the place where I rest and think. I draw portraits and characters with ink, pencil and oil pastels, often in the evening after classes. I like faces most of all, because one line can change the whole mood. All drawings below are my own.</p>
       <div class="gallery">
-        <figure class="photo"><img src="assets/img/art-fox-mask.jpg" width="793" height="800" loading="lazy" decoding="async" alt="Ink drawing: a girl in a kimono holding a fox mask" data-i18n-alt="hob.a1"><figcaption data-i18n="hob.a1">Ink drawing: a girl in a kimono holding a fox mask</figcaption></figure>
-        <figure class="photo"><img src="assets/img/art-pastel.jpg" width="796" height="800" loading="lazy" decoding="async" alt="Oil-pastel drawing: a girl with butterfly wings in warm colours" data-i18n-alt="hob.a2"><figcaption data-i18n="hob.a2">Oil-pastel drawing: a girl with butterfly wings in warm colours</figcaption></figure>
-        <figure class="photo"><img src="assets/img/art-steampunk.jpg" width="799" height="800" loading="lazy" decoding="async" alt="Pencil drawing: a smiling girl in a steampunk hat with a clock" data-i18n-alt="hob.a3"><figcaption data-i18n="hob.a3">Pencil drawing: a smiling girl in a steampunk hat with a clock</figcaption></figure>
-        <figure class="photo"><img src="assets/img/art-flowers.jpg" width="800" height="774" loading="lazy" decoding="async" alt="Pencil drawing: a crying girl among flowers" data-i18n-alt="hob.a4"><figcaption data-i18n="hob.a4">Pencil drawing: a crying girl among flowers</figcaption></figure>
+        <figure class="photo"><button type="button" class="zoom" data-full="assets/img/art-fox-mask.jpg" data-caption="hob.a1" aria-label="Open the drawing in full size" data-i18n-aria-label="gal.open"><img src="assets/img/art-fox-mask.jpg" width="793" height="800" loading="lazy" decoding="async" alt="Ink drawing: a girl in a kimono holding a fox mask" data-i18n-alt="hob.a1"></button><figcaption data-i18n="hob.a1">Ink drawing: a girl in a kimono holding a fox mask</figcaption></figure>
+        <figure class="photo"><button type="button" class="zoom" data-full="assets/img/art-pastel.jpg" data-caption="hob.a2" aria-label="Open the drawing in full size" data-i18n-aria-label="gal.open"><img src="assets/img/art-pastel.jpg" width="796" height="800" loading="lazy" decoding="async" alt="Oil-pastel drawing: a girl with butterfly wings in warm colours" data-i18n-alt="hob.a2"></button><figcaption data-i18n="hob.a2">Oil-pastel drawing: a girl with butterfly wings in warm colours</figcaption></figure>
+        <figure class="photo"><button type="button" class="zoom" data-full="assets/img/art-steampunk.jpg" data-caption="hob.a3" aria-label="Open the drawing in full size" data-i18n-aria-label="gal.open"><img src="assets/img/art-steampunk.jpg" width="799" height="800" loading="lazy" decoding="async" alt="Pencil drawing: a smiling girl in a steampunk hat with a clock" data-i18n-alt="hob.a3"></button><figcaption data-i18n="hob.a3">Pencil drawing: a smiling girl in a steampunk hat with a clock</figcaption></figure>
+        <figure class="photo"><button type="button" class="zoom" data-full="assets/img/art-flowers.jpg" data-caption="hob.a4" aria-label="Open the drawing in full size" data-i18n-aria-label="gal.open"><img src="assets/img/art-flowers.jpg" width="800" height="774" loading="lazy" decoding="async" alt="Pencil drawing: a crying girl among flowers" data-i18n-alt="hob.a4"></button><figcaption data-i18n="hob.a4">Pencil drawing: a crying girl among flowers</figcaption></figure>
       </div>
+    </section>
+    <section class="wrap card sketch" aria-labelledby="sketch-h">
+      <h2 id="sketch-h" data-i18n="sketch.h">Draw with me</h2>
+      <p data-i18n="sketch.p">A small canvas in my favourite colours. Draw something, then save it or clear the sheet.</p>
+      <div class="sketch-tools">
+        <div class="swatches" role="radiogroup" aria-label="Brush colour" data-i18n-aria-label="sketch.colors">
+          <button type="button" class="swatch" role="radio" aria-checked="true" data-color="#24324a" aria-label="Ink" data-i18n-aria-label="sketch.c1" style="--c:#24324a"></button>
+          <button type="button" class="swatch" role="radio" aria-checked="false" data-color="#5aa9e0" aria-label="Sky blue" data-i18n-aria-label="sketch.c2" style="--c:#5aa9e0"></button>
+          <button type="button" class="swatch" role="radio" aria-checked="false" data-color="#f5cf4a" aria-label="Pastel yellow" data-i18n-aria-label="sketch.c3" style="--c:#f5cf4a"></button>
+          <button type="button" class="swatch" role="radio" aria-checked="false" data-color="#f2a7c3" aria-label="Soft pink" data-i18n-aria-label="sketch.c4" style="--c:#f2a7c3"></button>
+        </div>
+        <label class="size-label"><span data-i18n="sketch.size">Brush size</span> <input type="range" id="sketch-size" min="2" max="24" value="5"></label>
+        <button type="button" class="btn btn-small" id="sketch-clear" data-i18n="sketch.clear">Clear</button>
+        <button type="button" class="btn btn-small" id="sketch-save" data-i18n="sketch.save">Save as picture</button>
+      </div>
+      <canvas id="sketch-canvas" width="1000" height="460" role="img" aria-label="Drawing canvas. Draw with a mouse, finger or stylus." data-i18n-aria-label="sketch.canvas"></canvas>
     </section>
     <section class="wrap split" aria-labelledby="music-h">
       <div>
@@ -55,6 +77,14 @@
         <figure class="photo"><img src="assets/img/guitar.jpg" width="600" height="800" loading="lazy" decoding="async" alt="Playing the classical guitar" data-i18n-alt="hob.m1"><figcaption data-i18n="hob.m1">Playing the classical guitar</figcaption></figure>
         <figure class="photo"><img src="assets/img/piano.jpg" width="600" height="800" loading="lazy" decoding="async" alt="Hands on a digital piano keyboard" data-i18n-alt="hob.m2"><figcaption data-i18n="hob.m2">Hands on a digital piano keyboard</figcaption></figure>
       </div>
+    </section>
+    <section class="wrap card piano-card" aria-labelledby="piano-h">
+      <h2 id="piano-h" data-i18n="piano.h">Play my piano</h2>
+      <p data-i18n="piano.p">Press the keys with the mouse or use the keyboard letters A S D F G H J K. The button below plays a short melody.</p>
+      <div class="piano" role="group" aria-label="Piano keyboard, one octave" data-i18n-aria-label="piano.label">
+        <button type="button" class="key white" data-note="C" data-freq="261.63" data-key="a" aria-label="C (A)"><span>A</span></button><button type="button" class="key white" data-note="D" data-freq="293.66" data-key="s" aria-label="D (S)"><span>S</span></button><button type="button" class="key white" data-note="E" data-freq="329.63" data-key="d" aria-label="E (D)"><span>D</span></button><button type="button" class="key white" data-note="F" data-freq="349.23" data-key="f" aria-label="F (F)"><span>F</span></button><button type="button" class="key white" data-note="G" data-freq="392.0" data-key="g" aria-label="G (G)"><span>G</span></button><button type="button" class="key white" data-note="A" data-freq="440.0" data-key="h" aria-label="A (H)"><span>H</span></button><button type="button" class="key white" data-note="B" data-freq="493.88" data-key="j" aria-label="B (J)"><span>J</span></button><button type="button" class="key white" data-note="C2" data-freq="523.25" data-key="k" aria-label="C (K)"><span>K</span></button><button type="button" class="key black b1" data-note="C#" data-freq="277.18" aria-label="C#" tabindex="-1"></button><button type="button" class="key black b2" data-note="D#" data-freq="311.13" aria-label="D#" tabindex="-1"></button><button type="button" class="key black b4" data-note="F#" data-freq="369.99" aria-label="F#" tabindex="-1"></button><button type="button" class="key black b5" data-note="G#" data-freq="415.3" aria-label="G#" tabindex="-1"></button><button type="button" class="key black b6" data-note="A#" data-freq="466.16" aria-label="A#" tabindex="-1"></button>
+      </div>
+      <p><button type="button" class="btn btn-primary" id="piano-play" data-i18n="piano.play">Play a melody</button></p>
     </section>
     <section class="wrap split" aria-labelledby="cook-h">
       <div>
@@ -83,6 +113,17 @@
         <li class="card"><h3 data-i18n="hob.club3.h">Running club</h3><p data-i18n="hob.club3.p">Regular group runs with other students. Running clears my head and reminds me that progress comes step by step.</p></li>
       </ul>
     </section>
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lb-cap">
+      <figure>
+        <img id="lb-img" src="assets/img/art-fox-mask.jpg" alt="Ink drawing: a girl in a kimono holding a fox mask" data-i18n-alt="hob.a1" width="800" height="800">
+        <figcaption id="lb-cap"></figcaption>
+      </figure>
+      <div class="lb-controls">
+        <button type="button" class="btn btn-small" id="lb-prev" data-i18n="gal.prev">Previous drawing</button>
+        <button type="button" class="btn btn-small" id="lb-close" data-i18n="gal.close">Close</button>
+        <button type="button" class="btn btn-small" id="lb-next" data-i18n="gal.next">Next drawing</button>
+      </div>
+    </dialog>
   </main>
   <footer class="site-footer">
     <div class="wrap">

@@ -14,7 +14,7 @@ Personal website of Kamshat Baktygerey (KBTU, Information Systems, 3rd year). St
 ## Commands
 - Build: `python tools/build.py`
 - Preview: `python -m http.server 8000`
-- Test: `python tests/run_tests.py` (all 15 tests must pass before a commit)
+- Test: `python tests/run_tests.py` (all 21 tests must pass before a commit)
 
 ## Conventions
 - Semantic HTML, one `h1` per page, `aria-current` on the active nav link, `aria-pressed` on the active language button.
