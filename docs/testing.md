@@ -67,6 +67,7 @@ Manual tests M01–M07 are done on the deployed HTTPS site.
 | D-06 | Contact page cards were shifted to the left edge of the window: the class `grid-2` set `margin: 0` and overrode the centring of `.wrap`. | Kamshat, visual check in her browser | Grid moved into an inner `div`; cards aligned to the top |
 | D-07 | Owner feedback: Kazakh spelling of the name should be "Камшат", the home photo should be her portrait, emoji and long dashes should be removed, texts should be more personal. | Kamshat (user review) | Content rewritten in all 3 languages, portrait added, emoji and dashes removed, gallery photos no longer tilted |
 | D-08 | A decorative floating dot overlapped the end of the heading on the home page in night mode. | Visual check of screenshots | Dots moved to the side of the portrait |
+| D-09 | After re-uploading, the deployed site showed the new HTML with the old cached `style.css`, so the flip cards looked like plain buttons. | Kamshat, on the deployed site | `build.py` adds a content hash to CSS/JS links (`style.css?v=…`), so every change gets a new URL and caches are bypassed |
 | D-05 | Generated text claimed "helped organise school events" and "stage projects" in the Faces club — not confirmed by Kamshat. | Fact check against my own information | Replaced by neutral, confirmed wording |
 
 ## 5. Security and dependability review

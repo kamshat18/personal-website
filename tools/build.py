@@ -1,10 +1,16 @@
 """Writes lang/{en,ru,kk}.json and the HTML pages from content.py.
 English text is placed in the HTML as a no-JavaScript fallback."""
-import json, os, html
+import json, os, html, hashlib
 from content import T
 
 import pathlib
 OUT = str(pathlib.Path(__file__).resolve().parent.parent)
+
+def ver(path):
+    """Short content hash so browsers and the host never serve an old CSS/JS file."""
+    with open(f'{OUT}/{path}', 'rb') as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
+
 LANGS = ['kk', 'ru', 'en']
 os.makedirs(f'{OUT}/lang', exist_ok=True)
 for lg in LANGS:
@@ -42,10 +48,10 @@ def page(fname, title_key, desc_key, body, page_id):
   <meta name="description" content="{e(desc_key)}" data-i18n-content="{desc_key}">
   <meta name="theme-color" content="#bfe3fb">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v={ver('assets/css/style.css')}">
   <script>try{{if(localStorage.getItem('site-theme')==='night')document.documentElement.dataset.theme='night'}}catch(e){{}}</script>
-  <script src="assets/js/i18n.js" defer></script>
-  <script src="assets/js/fun.js" defer></script>
+  <script src="assets/js/i18n.js?v={ver('assets/js/i18n.js')}" defer></script>
+  <script src="assets/js/fun.js?v={ver('assets/js/fun.js')}" defer></script>
 </head>
 <body data-page="{page_id}">
   <a class="skip-link" href="#main" data-i18n="skip">{e("skip")}</a>
@@ -328,8 +334,8 @@ for fname, tk, dk, body, pid in pages:
     if pid == 'notfound':
         out = out.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n  <base href="/">')
     if pid == 'contact':
-        out = out.replace('<script src="assets/js/i18n.js" defer></script>',
-                          '<script src="assets/js/i18n.js" defer></script>\n  <script src="assets/js/contact.js" defer></script>')
+        i18n_tag = f'<script src="assets/js/i18n.js?v={ver("assets/js/i18n.js")}" defer></script>'
+        out = out.replace(i18n_tag, i18n_tag + f'\n  <script src="assets/js/contact.js?v={ver("assets/js/contact.js")}" defer></script>')
     with open(f'{OUT}/{fname}', 'w', encoding='utf-8') as f:
         f.write(out)
 print('built', len(T), 'keys')
